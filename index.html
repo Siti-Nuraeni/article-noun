@@ -1,0 +1,1188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nouns &amp; Articles — Grammar Workout</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=Caveat:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#16264A;
+    --ink-soft:#52608A;
+    --paper:#F1F3FA;
+    --card:#FFFFFF;
+    --line:#DCE3F0;
+    --line-strong:#C2CDE3;
+    --pen-red:#A8311F;
+    --pen-red-bg:#FBEAE6;
+    --pen-red-line:#E6BBAF;
+    --pen-green:#2F6B49;
+    --pen-green-bg:#E7F2EB;
+    --pen-green-line:#B9D7C4;
+    --gold:#9C7325;
+    --gold-bg:#FAF1DC;
+    --gold-line:#E3CD96;
+    --accent:#2E5AAC;
+    --accent-soft:#E8EEFA;
+    --accent-dark:#1E3E7C;
+    --radius:14px;
+    --radius-sm:9px;
+    --shadow:0 10px 28px rgba(22,38,74,0.09);
+    --shadow-sm:0 3px 10px rgba(22,38,74,0.07);
+    --font-display:'Lora',Georgia,'Times New Roman',serif;
+    --font-body:'Inter',-apple-system,'Segoe UI',Helvetica,Arial,sans-serif;
+    --font-hand:'Caveat','Segoe Script',cursive;
+  }
+
+  *{box-sizing:border-box;}
+  html{-webkit-text-size-adjust:100%;}
+  body{
+    margin:0;
+    font-family:var(--font-body);
+    color:var(--ink);
+    background-color:var(--paper);
+    background-image:repeating-linear-gradient(to bottom, transparent 0 31px, rgba(22,38,74,0.045) 31px 32px);
+    line-height:1.5;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  button{font-family:inherit;}
+  input{font-family:inherit;}
+
+  a{color:var(--accent);}
+
+  .sr-only{
+    position:absolute; width:1px; height:1px; padding:0; margin:-1px;
+    overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0;
+  }
+
+  :focus-visible{
+    outline:3px solid var(--accent);
+    outline-offset:2px;
+    border-radius:4px;
+  }
+
+  .page{
+    max-width:880px;
+    margin:0 auto;
+    padding:0 18px 64px;
+  }
+
+  /* ---------- HEADER ---------- */
+  .site-header{
+    position:sticky;
+    top:0;
+    z-index:30;
+    background:rgba(241,243,250,0.92);
+    backdrop-filter:blur(6px);
+    border-bottom:1px solid var(--line-strong);
+    padding:16px 18px 14px;
+    margin:0 -18px;
+  }
+  .site-header-inner{
+    max-width:880px;
+    margin:0 auto;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:18px;
+    flex-wrap:wrap;
+  }
+  .brand-eyebrow{
+    font-size:11px;
+    letter-spacing:.12em;
+    text-transform:uppercase;
+    color:var(--ink-soft);
+    font-weight:600;
+    margin:0 0 2px;
+  }
+  .brand-title{
+    font-family:var(--font-display);
+    font-size:clamp(22px,4vw,28px);
+    font-weight:700;
+    margin:0;
+    color:var(--ink);
+  }
+  .brand-sub{
+    font-size:12.5px;
+    color:var(--ink-soft);
+    margin:3px 0 0;
+  }
+  .score-stamp{
+    flex:0 0 auto;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    width:96px;
+    height:96px;
+    border:2px dashed var(--gold-line);
+    border-radius:50%;
+    background:var(--gold-bg);
+    transform:rotate(-6deg);
+    color:var(--gold);
+    line-height:1.1;
+  }
+  .score-stamp .score-frac{
+    font-family:var(--font-hand);
+    font-weight:700;
+    font-size:26px;
+  }
+  .score-stamp .score-label{
+    font-size:9.5px;
+    letter-spacing:.14em;
+    text-transform:uppercase;
+    font-weight:700;
+    font-family:var(--font-body);
+  }
+  .score-caption{
+    width:100%;
+    text-align:right;
+    font-size:12px;
+    color:var(--ink-soft);
+    margin-top:6px;
+    font-style:italic;
+  }
+
+  /* ---------- TABS ---------- */
+  .tabs{
+    display:flex;
+    gap:6px;
+    overflow-x:auto;
+    margin:22px 0 0;
+    border-bottom:2px solid var(--line-strong);
+    -ms-overflow-style:none;
+    scrollbar-width:thin;
+  }
+  .tab{
+    flex:0 0 auto;
+    background:transparent;
+    border:1px solid transparent;
+    border-bottom:none;
+    padding:10px 16px;
+    font-size:13.5px;
+    font-weight:600;
+    color:var(--ink-soft);
+    border-radius:10px 10px 0 0;
+    cursor:pointer;
+    margin-bottom:-2px;
+    white-space:nowrap;
+    transition:background .15s, color .15s;
+  }
+  .tab:hover{ color:var(--ink); background:rgba(255,255,255,0.6); }
+  .tab.active{
+    background:var(--card);
+    color:var(--ink);
+    border-color:var(--line-strong);
+    border-bottom:2px solid var(--card);
+  }
+  .tab .tab-index{ color:var(--accent); margin-right:5px; }
+
+  /* ---------- PANELS ---------- */
+  .panel{ display:none; padding-top:26px; }
+  .panel.active{ display:block; animation:fadein .35s ease; }
+  @keyframes fadein{ from{opacity:0; transform:translateY(4px);} to{opacity:1; transform:translateY(0);} }
+
+  .panel-intro{
+    background:var(--accent-soft);
+    border:1px solid var(--line);
+    border-radius:var(--radius-sm);
+    padding:13px 16px;
+    font-size:14px;
+    color:var(--ink);
+    margin-bottom:22px;
+  }
+  .panel-intro strong{ color:var(--accent-dark); }
+
+  .section-tally{
+    font-size:12.5px;
+    font-weight:600;
+    color:var(--ink-soft);
+    margin-bottom:14px;
+    text-transform:uppercase;
+    letter-spacing:.06em;
+  }
+  .section-tally span{ color:var(--accent-dark); }
+
+  /* ---------- CARD ---------- */
+  .item-card{
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    box-shadow:var(--shadow-sm);
+    padding:20px 22px 22px;
+    margin-bottom:18px;
+  }
+  .item-eyebrow{
+    font-size:11px;
+    text-transform:uppercase;
+    letter-spacing:.1em;
+    font-weight:700;
+    color:var(--ink-soft);
+    margin:0 0 8px;
+  }
+  .item-stem{
+    font-family:var(--font-display);
+    font-size:17.5px;
+    line-height:1.45;
+    color:var(--ink);
+    margin:0 0 14px;
+  }
+
+  /* ---------- OPTIONS (MC) ---------- */
+  .options{ display:flex; flex-direction:column; gap:8px; margin-bottom:6px; }
+  .option{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    border:1px solid var(--line);
+    border-radius:var(--radius-sm);
+    padding:10px 13px;
+    cursor:pointer;
+    transition:background .15s, border-color .15s;
+  }
+  .option:hover{ border-color:var(--accent); background:var(--accent-soft); }
+  .option input[type="radio"]{ accent-color:var(--accent); width:16px; height:16px; flex:0 0 auto; }
+  .option-text{ font-size:14.5px; color:var(--ink); }
+  .option.is-selected{ border-color:var(--accent); background:var(--accent-soft); }
+  .option.mark-correct{ border-color:var(--pen-green-line); background:var(--pen-green-bg); }
+  .option.mark-incorrect{ border-color:var(--pen-red-line); background:var(--pen-red-bg); }
+
+  /* ---------- BUTTONS ---------- */
+  .btn-row{ display:flex; gap:10px; flex-wrap:wrap; margin-top:10px; align-items:center; }
+  .btn{
+    font-size:13.5px;
+    font-weight:600;
+    border-radius:999px;
+    padding:9px 18px;
+    border:1px solid var(--line-strong);
+    background:var(--card);
+    color:var(--ink);
+    cursor:pointer;
+    transition:transform .1s, box-shadow .15s, background .15s;
+  }
+  .btn:hover{ box-shadow:var(--shadow-sm); }
+  .btn:active{ transform:scale(.97); }
+  .btn-primary{ background:var(--accent); border-color:var(--accent); color:#fff; }
+  .btn-primary:hover{ background:var(--accent-dark); }
+  .btn-hint{ background:var(--gold-bg); border-color:var(--gold-line); color:var(--gold); }
+  .btn-quiet{ background:transparent; border-color:transparent; color:var(--accent); padding:9px 6px; }
+  .btn[disabled]{ opacity:.45; cursor:not-allowed; }
+
+  /* ---------- HINT / FEEDBACK ---------- */
+  .hint-note{
+    display:none;
+    font-family:var(--font-hand);
+    font-size:18px;
+    color:var(--pen-red);
+    background:var(--pen-red-bg);
+    border:1px solid var(--pen-red-line);
+    border-radius:10px;
+    padding:9px 14px;
+    margin-top:10px;
+    transform:rotate(-0.6deg);
+  }
+  .hint-note.shown{ display:block; }
+  .hint-note::before{ content:"Hint — "; font-weight:700; }
+
+  .feedback{
+    display:none;
+    margin-top:12px;
+    border-radius:var(--radius-sm);
+    padding:12px 14px;
+    font-size:14px;
+  }
+  .feedback.shown{ display:block; animation:fadein .25s ease; }
+  .feedback.correct{ background:var(--pen-green-bg); border:1px solid var(--pen-green-line); color:#1f4733; }
+  .feedback.incorrect{ background:var(--pen-red-bg); border:1px solid var(--pen-red-line); color:#6e2417; }
+  .feedback .fb-headline{ font-weight:700; margin:0 0 4px; }
+  .feedback .fb-why-label{ font-family:var(--font-hand); font-size:17px; font-weight:700; color:var(--gold); }
+  .feedback .fb-why-text{ font-size:13.7px; color:var(--ink); margin-top:2px; }
+
+  /* ---------- FILL IN THE BLANK ---------- */
+  .fib-sentence{ font-size:16px; line-height:1.8; }
+  .blank-input{
+    font-family:var(--font-body);
+    font-size:15px;
+    font-weight:600;
+    color:var(--accent-dark);
+    border:none;
+    border-bottom:2px solid var(--ink-soft);
+    background:transparent;
+    padding:2px 4px;
+    width:120px;
+    text-align:center;
+  }
+  .blank-input:focus{ border-bottom-color:var(--accent); outline:none; background:var(--accent-soft); border-radius:4px 4px 0 0; }
+  .blank-input.mark-correct{ border-bottom-color:var(--pen-green); color:var(--pen-green); background:var(--pen-green-bg); border-radius:4px 4px 0 0; }
+  .blank-input.mark-incorrect{ border-bottom-color:var(--pen-red); color:var(--pen-red); background:var(--pen-red-bg); border-radius:4px 4px 0 0; }
+
+  /* ---------- FLASHCARDS ---------- */
+  .flashcard-stage{ display:flex; flex-direction:column; align-items:center; }
+  .flashcard{
+    width:min(480px,100%);
+    height:260px;
+    perspective:1300px;
+    cursor:pointer;
+  }
+  .flashcard-inner{
+    position:relative; width:100%; height:100%;
+    transition:transform .6s cubic-bezier(.4,.1,.2,1);
+    transform-style:preserve-3d;
+  }
+  .flashcard.flipped .flashcard-inner{ transform:rotateY(180deg); }
+  .flashcard-face{
+    position:absolute; inset:0;
+    backface-visibility:hidden;
+    border-radius:18px;
+    border:1px solid var(--line);
+    box-shadow:var(--shadow);
+    display:flex; flex-direction:column; align-items:center; justify-content:center;
+    padding:26px; text-align:center;
+  }
+  .flashcard-front{ background:var(--card); }
+  .flashcard-back{ background:var(--accent-soft); transform:rotateY(180deg); }
+  .fc-kicker{ font-size:11px; text-transform:uppercase; letter-spacing:.12em; color:var(--ink-soft); font-weight:700; margin-bottom:10px; }
+  .fc-term{ font-family:var(--font-display); font-size:30px; font-weight:700; color:var(--ink); }
+  .fc-answer{ font-family:var(--font-display); font-size:23px; font-weight:600; color:var(--accent-dark); margin-bottom:10px; }
+  .fc-tip{ font-family:var(--font-hand); font-size:18px; color:var(--gold); max-width:380px; }
+  .fc-tip::before{ content:"Tip: "; font-weight:700; }
+  .flashcard-controls{ display:flex; align-items:center; gap:14px; margin-top:18px; }
+  .fc-counter{ font-size:13px; color:var(--ink-soft); min-width:96px; text-align:center; }
+
+  /* ---------- TILES / WORD BANK ---------- */
+  .word-bank{
+    display:flex; flex-wrap:wrap; gap:10px;
+    background:var(--accent-soft);
+    border:1px dashed var(--line-strong);
+    border-radius:var(--radius);
+    padding:16px;
+    margin-bottom:22px;
+    min-height:64px;
+  }
+  .tile{
+    background:var(--card);
+    border:1.5px solid var(--ink-soft);
+    border-radius:8px;
+    padding:8px 14px;
+    font-size:14.5px;
+    font-weight:600;
+    color:var(--ink);
+    cursor:grab;
+    box-shadow:var(--shadow-sm);
+    transition:transform .12s, box-shadow .12s;
+  }
+  .tile:hover{ transform:translateY(-2px); }
+  .tile.selected{ border-color:var(--accent); background:var(--accent-soft); box-shadow:0 0 0 3px var(--accent-soft); }
+  .tile.correct-tile{ border-color:var(--pen-green); background:var(--pen-green-bg); color:var(--pen-green); cursor:default; }
+  .tile.incorrect-tile{ border-color:var(--pen-red); background:var(--pen-red-bg); color:var(--pen-red); }
+  .tile[draggable="true"]:active{ cursor:grabbing; }
+
+  .sentence-card{ background:var(--card); border:1px solid var(--line); border-radius:var(--radius); box-shadow:var(--shadow-sm); padding:18px 20px; margin-bottom:14px; }
+  .sentence-text{ font-family:var(--font-display); font-size:16.5px; line-height:1.8; color:var(--ink); }
+  .blank-slot{
+    display:inline-flex; align-items:center; justify-content:center;
+    min-width:104px; min-height:34px;
+    border-bottom:2px dashed var(--ink-soft);
+    margin:0 3px; padding:2px 6px; vertical-align:middle;
+    transition:background .15s, border-color .15s;
+  }
+  .blank-slot.drag-over{ background:var(--accent-soft); border-color:var(--accent); }
+  .blank-slot.filled{ border-style:solid; border-color:var(--ink-soft); border-radius:8px 8px 0 0; }
+  .blank-slot.slot-correct{ border-color:var(--pen-green); }
+  .blank-slot.slot-incorrect{ border-color:var(--pen-red); }
+  .blank-slot .placeholder-dash{ color:var(--line-strong); font-size:13px; }
+
+  /* ---------- SORT BINS ---------- */
+  .bins-row{ display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-top:8px; }
+  .bin{ border:2px dashed var(--line-strong); border-radius:var(--radius); padding:14px; min-height:160px; background:var(--card); }
+  .bin.drag-over{ background:var(--accent-soft); border-color:var(--accent); }
+  .bin-header{ font-family:var(--font-display); font-weight:700; font-size:15.5px; color:var(--ink); margin:0 0 10px; text-align:center; }
+  .bin-body{ display:flex; flex-wrap:wrap; gap:8px; min-height:80px; align-content:flex-start; }
+
+  .note-card{ background:var(--gold-bg); border:1px solid var(--gold-line); border-radius:var(--radius-sm); padding:14px 16px; font-size:13.8px; color:#5c451c; margin-top:18px; display:none; }
+  .note-card.shown{ display:block; }
+  .note-card .fb-why-label{ color:var(--gold); }
+
+  /* ---------- FOOTER ---------- */
+  .page-footer{
+    margin-top:46px; padding-top:18px; border-top:1px solid var(--line-strong);
+    display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;
+    font-size:12.5px; color:var(--ink-soft);
+  }
+
+  @media (max-width:560px){
+    .bins-row{ grid-template-columns:1fr; }
+    .site-header-inner{ flex-wrap:wrap; }
+    .score-stamp{ width:78px; height:78px; }
+    .score-stamp .score-frac{ font-size:21px; }
+    .flashcard{ height:300px; }
+    .blank-input{ width:96px; }
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    *{ animation-duration:.001s !important; transition-duration:.001s !important; }
+    .flashcard-inner{ transition:none; }
+  }
+</style>
+</head>
+<body>
+
+<div class="page">
+
+  <header class="site-header">
+    <div class="site-header-inner">
+      <div>
+        <p class="brand-eyebrow">Modules 17 &amp; 21 · Written Expression</p>
+        <h1 class="brand-title">Nouns &amp; Articles — Grammar Workout</h1>
+        <p class="brand-sub">Five practice activities · TOEFL preparation · by Ms. Eny</p>
+      </div>
+      <div class="score-stamp" role="status" aria-live="polite">
+        <span class="score-frac" id="scoreFrac">0 / 36</span>
+        <span class="score-label">score</span>
+      </div>
+    </div>
+    <p class="score-caption" id="scoreCaption">Work through each tab — your score updates as you check answers.</p>
+  </header>
+
+  <nav class="tabs" id="tabs" aria-label="Activity sections">
+    <button class="tab active" data-panel="panel-flash"><span class="tab-index">1</span>Flashcards</button>
+    <button class="tab" data-panel="panel-mc"><span class="tab-index">2</span>Multiple Choice</button>
+    <button class="tab" data-panel="panel-fib"><span class="tab-index">3</span>Fill in the Blank</button>
+    <button class="tab" data-panel="panel-drag"><span class="tab-index">4</span>Drag the Words</button>
+    <button class="tab" data-panel="panel-sort"><span class="tab-index">5</span>Sort the Nouns</button>
+  </nav>
+
+  <main>
+
+    <!-- ============ PANEL 1: FLASHCARDS ============ -->
+    <section class="panel active" id="panel-flash">
+      <p class="panel-intro"><strong>How to use:</strong> Read the term, say the answer out loud, then click the card (or press Flip) to check yourself. No score is recorded here — this is for review.</p>
+      <div class="flashcard-stage">
+        <div class="flashcard" id="flashcard" tabindex="0" role="button" aria-pressed="false" aria-label="Flashcard, press Enter or click to flip">
+          <div class="flashcard-inner">
+            <div class="flashcard-face flashcard-front">
+              <p class="fc-kicker">Term</p>
+              <p class="fc-term" id="fcFront"></p>
+            </div>
+            <div class="flashcard-face flashcard-back">
+              <p class="fc-kicker">Answer</p>
+              <p class="fc-answer" id="fcBack"></p>
+              <p class="fc-tip" id="fcTip"></p>
+            </div>
+          </div>
+        </div>
+        <div class="flashcard-controls">
+          <button class="btn" id="fcPrev">‹ Prev</button>
+          <span class="fc-counter" id="fcCounter">Card 1 of 16</span>
+          <button class="btn" id="fcNext">Next ›</button>
+        </div>
+        <div class="btn-row">
+          <button class="btn btn-quiet" id="fcShuffle">Shuffle deck</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ PANEL 2: MULTIPLE CHOICE ============ -->
+    <section class="panel" id="panel-mc">
+      <p class="panel-intro"><strong>How to use:</strong> Choose one answer, then click <strong>Check Answer</strong>. Stuck? Click <strong>Show hint</strong> first.</p>
+      <p class="section-tally">Section score: <span id="mcTally">0 / 8</span></p>
+      <div id="mcList"></div>
+    </section>
+
+    <!-- ============ PANEL 3: FILL IN THE BLANK ============ -->
+    <section class="panel" id="panel-fib">
+      <p class="panel-intro"><strong>How to use:</strong> Type one word in each blank, then click <strong>Check Answer</strong>. Spelling counts, but capitalization doesn't.</p>
+      <p class="section-tally">Section score: <span id="fibTally">0 / 8</span></p>
+      <div id="fibList"></div>
+    </section>
+
+    <!-- ============ PANEL 4: DRAG THE WORDS ============ -->
+    <section class="panel" id="panel-drag">
+      <p class="panel-intro"><strong>How to use:</strong> Drag a tile from the word bank into a blank below — or click a tile, then click the blank you want to fill. The bank has two extra decoy tiles, so think before you place one. Click <strong>Check Sentences</strong> when you're ready.</p>
+      <p class="section-tally">Section score: <span id="dragTally">0 / 8</span></p>
+      <div class="word-bank" id="dragBank" aria-label="Word bank"></div>
+      <div id="dragList"></div>
+      <div class="btn-row">
+        <button class="btn btn-primary" id="dragCheckAll">Check Sentences</button>
+      </div>
+    </section>
+
+    <!-- ============ PANEL 5: SORT THE NOUNS ============ -->
+    <section class="panel" id="panel-sort">
+      <p class="panel-intro"><strong>How to use:</strong> Drag each noun into the correct bin below — or click a noun, then click a bin. Click <strong>Check Sorting</strong> when every tile has a home.</p>
+      <p class="section-tally">Section score: <span id="sortTally">0 / 12</span></p>
+      <div class="word-bank" id="sortBank" aria-label="Noun bank"></div>
+      <div class="bins-row">
+        <div class="bin" id="binCountable" data-bin="countable">
+          <p class="bin-header">Countable Nouns</p>
+          <div class="bin-body" id="binCountableBody"></div>
+        </div>
+        <div class="bin" id="binUncountable" data-bin="uncountable">
+          <p class="bin-header">Uncountable Nouns</p>
+          <div class="bin-body" id="binUncountableBody"></div>
+        </div>
+      </div>
+      <div class="btn-row">
+        <button class="btn btn-primary" id="sortCheckAll">Check Sorting</button>
+      </div>
+      <div class="note-card" id="sortNote">
+        <span class="fb-why-label">Why these trip people up — </span>
+        <span id="sortNoteText"></span>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="page-footer">
+    <span>Nouns &amp; Articles · TOEFL Written Expression · Ms. Eny</span>
+    <button class="btn" id="resetAll">Reset all progress</button>
+  </footer>
+
+</div>
+
+<script>
+(function(){
+  "use strict";
+
+  /* =========================================================
+     DATA
+  ========================================================= */
+  const FLASHCARDS = [
+    { front:"criterion", back:"criteria", tip:"Latin -on → -a (also: phenomenon → phenomena)" },
+    { front:"analysis", back:"analyses", tip:"-is → -es (also: crisis, thesis, hypothesis)" },
+    { front:"datum", back:"data", tip:"Latin -um → -a (also: bacterium → bacteria)" },
+    { front:"alumnus", back:"alumni", tip:"Latin -us → -i (also: cactus → cacti, fungus → fungi)" },
+    { front:"child", back:"children", tip:"Irregular -en plural (also: ox → oxen)" },
+    { front:"mouse", back:"mice", tip:"Vowel-change plural (also: man → men, foot → feet)" },
+    { front:"sheep", back:"sheep", tip:"Same form both ways (also: deer, fish, salmon, trout)" },
+    { front:"Countable noun", back:"Can be counted one by one: book, idea, car.", tip:"Pairs with many, few, a/an" },
+    { front:"Uncountable noun", back:"Can't be split into individual units: water, advice, music.", tip:"Pairs with much, little — never a/an" },
+    { front:"a", back:"Used before a CONSONANT SOUND", tip:"a university (sounds like \u201cyoo\u201d)" },
+    { front:"an", back:"Used before a VOWEL SOUND", tip:"an hour — the h is silent" },
+    { front:"the", back:"The definite article — one specific, already-known item", tip:"Tom will bring THE book = one exact book" },
+    { front:"Accountant → Accounting", back:"Person → Field/Thing pattern", tip:"Same pattern: poet→poetry, painter→painting" },
+    { front:"much", back:"Signal word for UNCOUNTABLE nouns", tip:"much traffic, much patience" },
+    { front:"many", back:"Signal word for COUNTABLE plural nouns", tip:"many cars, many ideas" },
+    { front:"Singular noun rule", back:"MUST have an article or determiner", tip:"\u201cI have a book,\u201d never \u201cI have book.\u201d" }
+  ];
+
+  const MC = [
+    { stem:"Which word must be followed by a SINGULAR noun?",
+      options:["several","each","many","various"], correct:1,
+      hint:"Think of a word meaning \u201cone at a time.\u201d",
+      why:"Each refers to one individual member of a group at a time, so it always takes a singular noun (\u201ceach student\u201d). Several, many, and various all signal plural nouns." },
+    { stem:"Researchers found that ___ evidence supports the theory.",
+      options:["much","many","a few","several"], correct:0,
+      hint:"Can you count \u201cone evidence, two evidences\u201d?",
+      why:"Evidence is uncountable — it isn\u2019t split into individual units — so it takes much. Many, a few, and several are reserved for countable plural nouns." },
+    { stem:"What is the correct plural of \u201cphenomenon\u201d?",
+      options:["phenomenons","phenomena","phenomenas","phenomenae"], correct:1,
+      hint:"This noun follows the same pattern as \u201ccriterion \u2192 criteria.\u201d",
+      why:"Nouns of Greek/Latin origin ending in -on (phenomenon, criterion) form their plural with -a instead of simply adding -s." },
+    { stem:"Ralph Nader is a well-known ___ in consumer affairs.",
+      options:["authorization","authority","authorize","authoritative"], correct:1,
+      hint:"The sentence needs a noun for a PERSON, not a thing or action.",
+      why:"Authority (the person/expert) and authorization (the official permission) form a person/thing pair. Since the sentence describes Ralph Nader himself, the person-noun authority is correct." },
+    { stem:"Choose the correctly completed sentence.",
+      options:["He saw a new movies.","He saw an new movie.","He saw a new movie.","He saw new movie."], correct:2,
+      hint:"\u201cMovie\u201d is singular and countable — and \u201cnew\u201d starts with a consonant sound.",
+      why:"Movie is singular and countable, so it needs a/an, not zero article (ruling out option D) and not a plural form (ruling out option A). Because the word right after the article, \u201cnew,\u201d begins with a consonant sound, \u201ca\u201d is correct rather than \u201can\u201d (ruling out option B)." },
+    { stem:"\u201cI bought a book last week. ___ book turned out to be the best gift I\u2019ve ever given.\u201d Choose the correct word.",
+      options:["A","An","The","(leave the blank empty)"], correct:2,
+      hint:"This is the SECOND time the book is mentioned — is it still just any book?",
+      why:"The first mention introduces a new, non-specific book (\u201ca book\u201d). The second mention refers back to that exact, now-known book, so it requires the definite article the." },
+    { stem:"She gave me ___ honest answer.",
+      options:["a","an","the","(no article)"], correct:1,
+      hint:"Is the \u201ch\u201d in \u201chonest\u201d actually pronounced?",
+      why:"The h in honest is silent, so the word begins with a vowel sound. Article choice follows sound, not spelling, so an is correct — just like an hour." },
+    { stem:"Which pair does NOT match the person/thing pattern of the others?",
+      options:["Painter / Painting","Poet / Poetry","Musician / Music","Engineer / Engine"], correct:3,
+      hint:"Which second word is an object, not a field of work?",
+      why:"Painting, poetry, and music are all fields or activities matching their professionals. Engine is a physical machine, not a field — the correct pair would be Engineer / Engineering." }
+  ];
+
+  const FIB = [
+    { pre:"", post:"student in the room must sign the attendance sheet individually.",
+      accept:["each","every"],
+      hint:"This word means \u201cone at a time\u201d — it needs a singular noun.",
+      why:"Each and every are singular signal words: they refer to individual members one at a time, so the singular noun \u201cstudent\u201d (not \u201cstudents\u201d) is correct." },
+    { pre:"I don\u2019t have", post:"time left to finish the chapter tonight.",
+      accept:["much"],
+      hint:"Can \u201ctime\u201d (in this sense) be split into \u201cone time, two times\u201d?",
+      why:"Time, used this way, is uncountable, so it pairs with much rather than many." },
+    { pre:"She is bringing", post:"umbrella in case it rains.",
+      accept:["an"],
+      hint:"Listen to the first sound of \u201cumbrella.\u201d",
+      why:"Umbrella begins with a vowel sound, so the article an is required." },
+    { pre:"The committee considered several", post:"before reaching its decision.",
+      accept:["criteria"],
+      hint:"\u201cSeveral\u201d is a plural signal word.",
+      why:"Several signals a plural noun, and the plural of criterion is criteria — the Latin -on \u2192 -a pattern." },
+    { pre:"We need accurate", post:"before making a decision.",
+      accept:["information"],
+      hint:"This noun has no plural form in English.",
+      why:"Information is uncountable in English; it never takes an -s ending, even when it feels like it should be countable." },
+    { pre:"After living abroad for years, she has", post:"experience adapting to new cultures.",
+      accept:["much"],
+      hint:"Here, \u201cexperience\u201d means general know-how, not one single event.",
+      why:"Used in the general sense of know-how (not one specific event), experience is uncountable, so it takes much." },
+    { pre:"He missed", post:"important announcement because he arrived late.",
+      accept:["an"],
+      hint:"Sound out the first syllable of \u201cimportant.\u201d",
+      why:"Important begins with a vowel sound, so an is required, regardless of the consonant spelling." },
+    { pre:"I bought a laptop yesterday;", post:"laptop was on sale.",
+      accept:["the"],
+      hint:"This is the second mention of the very same laptop.",
+      why:"Once an item has been introduced, later references to that same specific item require the definite article the." }
+  ];
+
+  const DRAG_SENTENCES = [
+    { pre:"I need", post:"break after this long lesson.", answer:"a",
+      hint:"\u201cBreak\u201d is singular and countable, and it starts with a consonant sound.",
+      why:"Break is singular and countable, and it begins with a consonant sound, so a is correct." },
+    { pre:"She asked for", post:"honest opinion.", answer:"an",
+      hint:"Is the h in \u201chonest\u201d pronounced?",
+      why:"The h in honest is silent, so the word starts with a vowel sound — an is correct." },
+    { pre:"I already returned the laptop;", post:"laptop is back in the office now.", answer:"the",
+      hint:"This is the second mention of the same laptop.",
+      why:"Because the laptop was already introduced, this second mention needs the definite article the." },
+    { pre:"He doesn\u2019t have", post:"patience for slow drivers.", answer:"much",
+      hint:"Can you count \u201cone patience, two patiences\u201d?",
+      why:"Patience is uncountable, so it takes much." },
+    { pre:"We found", post:"errors in the report that still need fixing.", answer:"many",
+      hint:"\u201cErrors\u201d is a plural, countable noun.",
+      why:"Errors is countable and plural, so it takes many, not much." },
+    { pre:"Engineers need", post:"creativity to solve real-world problems.", answer:"\u2205",
+      hint:"This is a general statement about an uncountable quality — does it need an article at all?",
+      why:"Creativity is uncountable and used here in a general sense, so no article is needed at all." },
+    { pre:"I bought", post:"apple at the market this morning.", answer:"an",
+      hint:"Listen to the first sound of \u201capple.\u201d",
+      why:"Apple begins with a vowel sound, so an is correct." },
+    { pre:"", post:"advice you gave me yesterday was extremely helpful.", answer:"the",
+      hint:"This advice has already been specifically identified — by who gave it and when.",
+      why:"Because the advice is identified specifically (\u201cyou gave me yesterday\u201d), it is definite and needs the." }
+  ];
+  // Word bank tiles: exact answers + 2 decoys
+  const DRAG_BANK_WORDS = ["a","a","an","an","the","the","much","many","many","\u2205"];
+
+  const SORT_NOUNS = [
+    { word:"book", cat:"countable" }, { word:"idea", cat:"countable" },
+    { word:"car", cat:"countable" }, { word:"bottle", cat:"countable" },
+    { word:"pen", cat:"countable" }, { word:"ticket", cat:"countable" },
+    { word:"milk", cat:"uncountable" }, { word:"rice", cat:"uncountable" },
+    { word:"advice", cat:"uncountable" }, { word:"music", cat:"uncountable" },
+    { word:"furniture", cat:"uncountable" }, { word:"electricity", cat:"uncountable" }
+  ];
+  const SORT_NOTE = "Furniture, advice, music, and electricity feel like they should be countable because they're made of distinct parts or units — but English treats each as one whole, uncountable idea. You can't say \u201ca furniture\u201d or \u201ca music\u201d; instead say \u201ca piece of furniture\u201d or \u201ca song.\u201d";
+
+  /* =========================================================
+     STATE
+  ========================================================= */
+  let state = {
+    mc: new Array(MC.length).fill(null),          // null | true | false
+    fib: new Array(FIB.length).fill(null),
+    drag: new Array(DRAG_SENTENCES.length).fill(null),
+    sort: {},                                       // word -> true/false/null
+  };
+
+  function shuffle(arr){
+    const a = arr.slice();
+    for(let i=a.length-1;i>0;i--){
+      const j = Math.floor(Math.random()*(i+1));
+      [a[i],a[j]] = [a[j],a[i]];
+    }
+    return a;
+  }
+
+  /* =========================================================
+     SCORE
+  ========================================================= */
+  function countTrue(list){ return list.filter(v => v === true).length; }
+
+  function updateScore(){
+    const mcScore = countTrue(state.mc);
+    const fibScore = countTrue(state.fib);
+    const dragScore = countTrue(state.drag);
+    const sortScore = Object.values(state.sort).filter(v => v === true).length;
+    const total = mcScore + fibScore + dragScore + sortScore;
+    const max = MC.length + FIB.length + DRAG_SENTENCES.length + SORT_NOUNS.length;
+
+    document.getElementById("scoreFrac").textContent = total + " / " + max;
+    document.getElementById("mcTally").textContent = mcScore + " / " + MC.length;
+    document.getElementById("fibTally").textContent = fibScore + " / " + FIB.length;
+    document.getElementById("dragTally").textContent = dragScore + " / " + DRAG_SENTENCES.length;
+    document.getElementById("sortTally").textContent = sortScore + " / " + SORT_NOUNS.length;
+
+    const pct = max ? Math.round((total/max)*100) : 0;
+    let caption;
+    if(total === 0) caption = "Work through each tab — your score updates as you check answers.";
+    else if(pct === 100) caption = "Perfect score — every activity complete!";
+    else if(pct >= 80) caption = "Great work — you're at " + pct + "%.";
+    else if(pct >= 50) caption = "Good progress — " + pct + "% so far. Keep going.";
+    else caption = "Keep practicing — " + pct + "% so far. Re-read the hints if you're stuck.";
+    document.getElementById("scoreCaption").textContent = caption;
+  }
+
+  /* =========================================================
+     TABS
+  ========================================================= */
+  function initTabs(){
+    const tabs = document.querySelectorAll(".tab");
+    tabs.forEach(tab => {
+      tab.addEventListener("click", () => {
+        tabs.forEach(t => t.classList.remove("active"));
+        document.querySelectorAll(".panel").forEach(p => p.classList.remove("active"));
+        tab.classList.add("active");
+        document.getElementById(tab.dataset.panel).classList.add("active");
+      });
+    });
+  }
+
+  /* =========================================================
+     FLASHCARDS
+  ========================================================= */
+  let fcOrder = FLASHCARDS.map((_,i)=>i);
+  let fcIndex = 0;
+
+  function renderFlashcard(){
+    const card = FLASHCARDS[fcOrder[fcIndex]];
+    document.getElementById("fcFront").textContent = card.front;
+    document.getElementById("fcBack").textContent = card.back;
+    document.getElementById("fcTip").textContent = card.tip;
+    document.getElementById("fcCounter").textContent = "Card " + (fcIndex+1) + " of " + FLASHCARDS.length;
+    document.getElementById("flashcard").classList.remove("flipped");
+    document.getElementById("flashcard").setAttribute("aria-pressed","false");
+  }
+
+  function initFlashcards(){
+    const cardEl = document.getElementById("flashcard");
+    cardEl.addEventListener("click", () => {
+      cardEl.classList.toggle("flipped");
+      cardEl.setAttribute("aria-pressed", cardEl.classList.contains("flipped") ? "true" : "false");
+    });
+    cardEl.addEventListener("keydown", (e) => {
+      if(e.key === "Enter" || e.key === " "){
+        e.preventDefault();
+        cardEl.click();
+      }
+    });
+    document.getElementById("fcPrev").addEventListener("click", () => {
+      fcIndex = (fcIndex - 1 + FLASHCARDS.length) % FLASHCARDS.length;
+      renderFlashcard();
+    });
+    document.getElementById("fcNext").addEventListener("click", () => {
+      fcIndex = (fcIndex + 1) % FLASHCARDS.length;
+      renderFlashcard();
+    });
+    document.getElementById("fcShuffle").addEventListener("click", () => {
+      fcOrder = shuffle(fcOrder);
+      fcIndex = 0;
+      renderFlashcard();
+    });
+    renderFlashcard();
+  }
+
+  /* =========================================================
+     MULTIPLE CHOICE
+  ========================================================= */
+  function renderMC(){
+    const list = document.getElementById("mcList");
+    list.innerHTML = "";
+    MC.forEach((q, qi) => {
+      const card = document.createElement("div");
+      card.className = "item-card";
+      card.innerHTML =
+        '<p class="item-eyebrow">Question ' + (qi+1) + ' of ' + MC.length + '</p>' +
+        '<p class="item-stem">' + q.stem + '</p>' +
+        '<div class="options" role="radiogroup"></div>' +
+        '<div class="btn-row">' +
+          '<button class="btn btn-hint" data-act="hint">Show hint</button>' +
+          '<button class="btn btn-primary" data-act="check">Check Answer</button>' +
+        '</div>' +
+        '<p class="hint-note" data-role="hint">' + q.hint + '</p>' +
+        '<div class="feedback" data-role="feedback"></div>';
+      const optsWrap = card.querySelector(".options");
+      q.options.forEach((opt, oi) => {
+        const label = document.createElement("label");
+        label.className = "option";
+        label.innerHTML =
+          '<input type="radio" name="mc-' + qi + '" value="' + oi + '">' +
+          '<span class="option-text">' + opt + '</span>';
+        const input = label.querySelector("input");
+        input.addEventListener("change", () => {
+          optsWrap.querySelectorAll(".option").forEach(o => o.classList.remove("is-selected"));
+          label.classList.add("is-selected");
+        });
+        optsWrap.appendChild(label);
+      });
+
+      card.querySelector('[data-act="hint"]').addEventListener("click", (e) => {
+        const note = card.querySelector('[data-role="hint"]');
+        note.classList.toggle("shown");
+        e.target.textContent = note.classList.contains("shown") ? "Hide hint" : "Show hint";
+      });
+
+      card.querySelector('[data-act="check"]').addEventListener("click", () => {
+        const checked = card.querySelector('input[type="radio"]:checked');
+        const fb = card.querySelector('[data-role="feedback"]');
+        if(!checked){
+          fb.className = "feedback incorrect shown";
+          fb.innerHTML = '<p class="fb-headline">Pick an option first.</p>';
+          return;
+        }
+        const chosen = parseInt(checked.value, 10);
+        const isCorrect = chosen === q.correct;
+        state.mc[qi] = isCorrect;
+
+        optsWrap.querySelectorAll(".option").forEach((o, oi) => {
+          o.classList.remove("mark-correct","mark-incorrect");
+          if(oi === q.correct) o.classList.add("mark-correct");
+          else if(oi === chosen) o.classList.add("mark-incorrect");
+        });
+
+        fb.className = "feedback shown " + (isCorrect ? "correct" : "incorrect");
+        fb.innerHTML =
+          '<p class="fb-headline">' + (isCorrect ? "Correct!" : "Not quite.") + '</p>' +
+          '<span class="fb-why-label">Why — </span><span class="fb-why-text">' + q.why + '</span>';
+        updateScore();
+      });
+
+      list.appendChild(card);
+    });
+  }
+
+  /* =========================================================
+     FILL IN THE BLANK
+  ========================================================= */
+  function renderFIB(){
+    const list = document.getElementById("fibList");
+    list.innerHTML = "";
+    FIB.forEach((q, qi) => {
+      const card = document.createElement("div");
+      card.className = "item-card";
+      card.innerHTML =
+        '<p class="item-eyebrow">Sentence ' + (qi+1) + ' of ' + FIB.length + '</p>' +
+        '<p class="fib-sentence item-stem">' +
+          (q.pre ? q.pre + ' ' : '') +
+          '<input type="text" class="blank-input" aria-label="Fill in the blank" autocomplete="off">' +
+          ' ' + q.post +
+        '</p>' +
+        '<div class="btn-row">' +
+          '<button class="btn btn-hint" data-act="hint">Show hint</button>' +
+          '<button class="btn btn-primary" data-act="check">Check Answer</button>' +
+        '</div>' +
+        '<p class="hint-note" data-role="hint">' + q.hint + '</p>' +
+        '<div class="feedback" data-role="feedback"></div>';
+
+      const input = card.querySelector(".blank-input");
+      input.addEventListener("keydown", (e) => {
+        if(e.key === "Enter"){
+          e.preventDefault();
+          card.querySelector('[data-act="check"]').click();
+        }
+      });
+
+      card.querySelector('[data-act="hint"]').addEventListener("click", (e) => {
+        const note = card.querySelector('[data-role="hint"]');
+        note.classList.toggle("shown");
+        e.target.textContent = note.classList.contains("shown") ? "Hide hint" : "Show hint";
+      });
+
+      card.querySelector('[data-act="check"]').addEventListener("click", () => {
+        const val = input.value.trim().toLowerCase();
+        const fb = card.querySelector('[data-role="feedback"]');
+        if(!val){
+          fb.className = "feedback incorrect shown";
+          fb.innerHTML = '<p class="fb-headline">Type an answer first.</p>';
+          return;
+        }
+        const isCorrect = q.accept.includes(val);
+        state.fib[qi] = isCorrect;
+        input.classList.remove("mark-correct","mark-incorrect");
+        input.classList.add(isCorrect ? "mark-correct" : "mark-incorrect");
+
+        fb.className = "feedback shown " + (isCorrect ? "correct" : "incorrect");
+        fb.innerHTML =
+          '<p class="fb-headline">' + (isCorrect ? "Correct!" : ("Not quite — the expected answer is \u201c" + q.accept[0] + "\u201d.")) + '</p>' +
+          '<span class="fb-why-label">Why — </span><span class="fb-why-text">' + q.why + '</span>';
+        updateScore();
+      });
+
+      list.appendChild(card);
+    });
+  }
+
+  /* =========================================================
+     DRAG THE WORDS
+  ========================================================= */
+  let dragTileSeq = 0;
+  let selectedDragTile = null; // DOM node currently selected for click-to-place
+
+  function makeTile(word, idPrefix){
+    const tile = document.createElement("div");
+    tile.className = "tile";
+    tile.textContent = word;
+    tile.draggable = true;
+    tile.dataset.word = word;
+    tile.id = idPrefix + (dragTileSeq++);
+    tile.tabIndex = 0;
+    tile.setAttribute("role","button");
+    tile.setAttribute("aria-label", "Word tile: " + word + ". Click to select, then click a blank to place it.");
+
+    tile.addEventListener("dragstart", (e) => {
+      e.dataTransfer.setData("text/plain", tile.id);
+      e.dataTransfer.effectAllowed = "move";
+    });
+    return tile;
+  }
+
+  function clearTileSelection(){
+    document.querySelectorAll(".tile.selected").forEach(t => t.classList.remove("selected"));
+    selectedDragTile = null;
+  }
+
+  function renderDrag(){
+    const bank = document.getElementById("dragBank");
+    bank.innerHTML = "";
+    const words = shuffle(DRAG_BANK_WORDS);
+    words.forEach(w => {
+      const tile = makeTile(w, "dragtile-");
+      tile.addEventListener("click", () => {
+        if(tile.classList.contains("correct-tile")) return;
+        if(selectedDragTile === tile){ clearTileSelection(); return; }
+        clearTileSelection();
+        tile.classList.add("selected");
+        selectedDragTile = tile;
+      });
+      bank.appendChild(tile);
+    });
+
+    bank.addEventListener("dragover", (e) => { e.preventDefault(); });
+    bank.addEventListener("drop", (e) => {
+      e.preventDefault();
+      const id = e.dataTransfer.getData("text/plain");
+      const tile = document.getElementById(id);
+      if(tile && !tile.classList.contains("correct-tile")) bank.appendChild(tile);
+    });
+
+    const list = document.getElementById("dragList");
+    list.innerHTML = "";
+    DRAG_SENTENCES.forEach((s, si) => {
+      const card = document.createElement("div");
+      card.className = "sentence-card";
+      card.innerHTML =
+        '<p class="item-eyebrow">Sentence ' + (si+1) + ' of ' + DRAG_SENTENCES.length + '</p>' +
+        '<p class="sentence-text">' +
+          (s.pre ? s.pre + ' ' : '') +
+          '<span class="blank-slot" data-idx="' + si + '"><span class="placeholder-dash">drop here</span></span>' +
+          ' ' + s.post +
+        '</p>' +
+        '<div class="btn-row">' +
+          '<button class="btn btn-hint" data-act="hint">Show hint</button>' +
+        '</div>' +
+        '<p class="hint-note" data-role="hint">' + s.hint + '</p>' +
+        '<div class="feedback" data-role="feedback"></div>';
+
+      const slot = card.querySelector(".blank-slot");
+
+      function placeTileInSlot(tile){
+        // if slot already has a tile, return it to bank first
+        const existing = slot.querySelector(".tile");
+        if(existing) document.getElementById("dragBank").appendChild(existing);
+        slot.innerHTML = "";
+        slot.appendChild(tile);
+        slot.classList.add("filled");
+        clearTileSelection();
+      }
+
+      slot.addEventListener("click", () => {
+        const existing = slot.querySelector(".tile");
+        if(existing && !existing.classList.contains("correct-tile")){
+          document.getElementById("dragBank").appendChild(existing);
+          slot.innerHTML = '<span class="placeholder-dash">drop here</span>';
+          slot.classList.remove("filled","slot-correct","slot-incorrect");
+          return;
+        }
+        if(selectedDragTile){
+          placeTileInSlot(selectedDragTile);
+        }
+      });
+      slot.addEventListener("dragover", (e) => { e.preventDefault(); slot.classList.add("drag-over"); });
+      slot.addEventListener("dragleave", () => { slot.classList.remove("drag-over"); });
+      slot.addEventListener("drop", (e) => {
+        e.preventDefault();
+        slot.classList.remove("drag-over");
+        const id = e.dataTransfer.getData("text/plain");
+        const tile = document.getElementById(id);
+        if(tile) placeTileInSlot(tile);
+      });
+
+      card.querySelector('[data-act="hint"]').addEventListener("click", (e) => {
+        const note = card.querySelector('[data-role="hint"]');
+        note.classList.toggle("shown");
+        e.target.textContent = note.classList.contains("shown") ? "Hide hint" : "Show hint";
+      });
+
+      list.appendChild(card);
+    });
+  }
+
+  function checkDragAll(){
+    const list = document.getElementById("dragList");
+    DRAG_SENTENCES.forEach((s, si) => {
+      const card = list.children[si];
+      const slot = card.querySelector(".blank-slot");
+      const tile = slot.querySelector(".tile");
+      const fb = card.querySelector('[data-role="feedback"]');
+
+      if(!tile){
+        state.drag[si] = false;
+        fb.className = "feedback incorrect shown";
+        fb.innerHTML = '<p class="fb-headline">Place a word here first.</p>';
+        return;
+      }
+      const isCorrect = tile.dataset.word === s.answer;
+      state.drag[si] = isCorrect;
+      slot.classList.remove("slot-correct","slot-incorrect");
+      tile.classList.remove("correct-tile","incorrect-tile");
+
+      if(isCorrect){
+        slot.classList.add("slot-correct");
+        tile.classList.add("correct-tile");
+      } else {
+        slot.classList.add("slot-incorrect");
+        tile.classList.add("incorrect-tile");
+        document.getElementById("dragBank").appendChild(tile);
+        slot.innerHTML = '<span class="placeholder-dash">drop here</span>';
+        slot.classList.remove("filled");
+      }
+
+      fb.className = "feedback shown " + (isCorrect ? "correct" : "incorrect");
+      fb.innerHTML =
+        '<p class="fb-headline">' + (isCorrect ? "Correct!" : "Not quite — try again.") + '</p>' +
+        '<span class="fb-why-label">Why — </span><span class="fb-why-text">' + s.why + '</span>';
+    });
+    updateScore();
+  }
+
+  /* =========================================================
+     SORT THE NOUNS
+  ========================================================= */
+  function renderSort(){
+    const bank = document.getElementById("sortBank");
+    const bodyC = document.getElementById("binCountableBody");
+    const bodyU = document.getElementById("binUncountableBody");
+    bank.innerHTML = ""; bodyC.innerHTML = ""; bodyU.innerHTML = "";
+    document.getElementById("sortNote").classList.remove("shown");
+
+    const items = shuffle(SORT_NOUNS);
+    items.forEach(item => {
+      const tile = makeTile(item.word, "sorttile-");
+      tile.dataset.cat = item.cat;
+      tile.addEventListener("click", () => {
+        if(tile.classList.contains("correct-tile")) return;
+        if(selectedDragTile === tile){ clearTileSelection(); return; }
+        clearTileSelection();
+        tile.classList.add("selected");
+        selectedDragTile = tile;
+      });
+      bank.appendChild(tile);
+    });
+
+    function wireDropTarget(el){
+      el.addEventListener("dragover", (e) => { e.preventDefault(); el.classList.add("drag-over"); });
+      el.addEventListener("dragleave", () => { el.classList.remove("drag-over"); });
+      el.addEventListener("drop", (e) => {
+        e.preventDefault();
+        el.classList.remove("drag-over");
+        const id = e.dataTransfer.getData("text/plain");
+        const tile = document.getElementById(id);
+        if(tile) el.appendChild(tile);
+      });
+      el.addEventListener("click", () => {
+        if(selectedDragTile){
+          el.appendChild(selectedDragTile);
+          clearTileSelection();
+        }
+      });
+    }
+    wireDropTarget(bank);
+    wireDropTarget(bodyC);
+    wireDropTarget(bodyU);
+  }
+
+  function checkSortAll(){
+    const bodyC = document.getElementById("binCountableBody");
+    const bodyU = document.getElementById("binUncountableBody");
+    const bank = document.getElementById("sortBank");
+    let correctCount = 0;
+
+    function evaluate(container, binCat){
+      Array.from(container.children).forEach(tile => {
+        tile.classList.remove("correct-tile","incorrect-tile");
+        if(binCat === null){
+          state.sort[tile.dataset.word] = null;
+          return;
+        }
+        const isCorrect = tile.dataset.cat === binCat;
+        state.sort[tile.dataset.word] = isCorrect;
+        tile.classList.add(isCorrect ? "correct-tile" : "incorrect-tile");
+        if(isCorrect) correctCount++;
+      });
+    }
+    evaluate(bank, null);
+    evaluate(bodyC, "countable");
+    evaluate(bodyU, "uncountable");
+
+    document.getElementById("sortNoteText").textContent = SORT_NOTE;
+    document.getElementById("sortNote").classList.add("shown");
+    updateScore();
+  }
+
+  /* =========================================================
+     RESET
+  ========================================================= */
+  function resetAll(){
+    state = {
+      mc: new Array(MC.length).fill(null),
+      fib: new Array(FIB.length).fill(null),
+      drag: new Array(DRAG_SENTENCES.length).fill(null),
+      sort: {},
+    };
+    fcOrder = FLASHCARDS.map((_,i)=>i);
+    fcIndex = 0;
+    selectedDragTile = null;
+    renderFlashcard();
+    renderMC();
+    renderFIB();
+    renderDrag();
+    renderSort();
+    updateScore();
+    window.scrollTo({top:0, behavior:"smooth"});
+  }
+
+  /* =========================================================
+     INIT
+  ========================================================= */
+  function init(){
+    initTabs();
+    initFlashcards();
+    renderMC();
+    renderFIB();
+    renderDrag();
+    renderSort();
+    updateScore();
+
+    document.getElementById("dragCheckAll").addEventListener("click", checkDragAll);
+    document.getElementById("sortCheckAll").addEventListener("click", checkSortAll);
+    document.getElementById("resetAll").addEventListener("click", resetAll);
+  }
+
+  document.addEventListener("DOMContentLoaded", init);
+})();
+</script>
+</body>
+</html>
